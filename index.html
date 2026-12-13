@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Lahan - Farm Management System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">🌱 Farm Management System (UTS + Modul 12)</div>
+    <div class="user-info">
+      <span id="nav-username">Memuat user...</span>
+      <span id="nav-role" class="role-badge">USER</span>
+      <button type="button" id="btn-logout" class="btn-secondary">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- INFO JIKA LOGIN SEBAGAI USER BIASA -->
+    <div id="readonly-notice" class="alert alert-error hidden">
+      Mode Read-Only: Anda login sebagai <strong>USER</strong>. Form tambah dan tombol hapus dinonaktifkan.
+    </div>
+
+    <!-- 1. FORM TAMBAH DATA LAHAN (VALIDASI CLIENT-SIDE) -->
+    <div class="card" id="create-card">
+      <h2>1. Tambah Data Lahan Pertanian (Validasi Client-Side)</h2>
+      <div id="crud-alert" class="alert"></div>
+
+      <!-- novalidate agar validasi ditangani oleh JavaScript (storage_validator.js) -->
+      <form id="land-form" class="grid-form" novalidate>
+        <div class="field">
+          <label for="land-name">Nama Lahan *</label>
+          <input type="text" id="land-name" placeholder="Minimal 3 karakter" required>
+          <div id="name-error" class="error-msg" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label for="land-area">Luas Lahan (Ha) *</label>
+          <input type="number" step="0.01" id="land-area" placeholder="Contoh: 2.5" required>
+          <div id="area-error" class="error-msg" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label for="land-owner">Owner ID *</label>
+          <input type="number" id="land-owner" placeholder="Contoh: 1" required>
+          <div id="owner-error" class="error-msg" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <button type="submit" id="btn-submit">Simpan Data (POST)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. DAFTAR DATA LAHAN (LIVE SEARCH DEBOUNCE & LOCALSTORAGE) -->
+    <div class="card">
+      <h2>2. Daftar Data Lahan (Live Search Debounce &amp; Web Storage)</h2>
+
+      <div class="toolbar" style="align-items: flex-end;">
+        <div class="field" style="flex: 1; margin-bottom: 0;">
+          <label for="search-input">Pencarian Real-Time (Tersimpan Otomatis)</label>
+          <input type="search" id="search-input" placeholder="Ketik nama lahan (jeda 400ms)...">
+        </div>
+
+        <div class="field" style="width: 150px; margin-bottom: 0;">
+          <label for="per-page-select">Tampil Per Halaman</label>
+          <select id="per-page-select">
+            <option value="5">5 Item</option>
+            <option value="10">10 Item</option>
+            <option value="20">20 Item</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-reset" class="btn-secondary">Reset Filter</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Lahan</th>
+              <th>Luas (Ha)</th>
+              <th>Owner ID</th>
+              <th id="th-aksi">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="lands-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar">
+        <span id="pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" id="btn-prev" class="btn-secondary" disabled>&laquo; Sebelumnya</button>
+          <button type="button" id="btn-next" class="btn-secondary" disabled>Berikutnya &raquo;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

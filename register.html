@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Farm Management System</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Registrasi Akun Baru</h1>
+        <p>Buat akun baru dengan hak akses User atau Admin</p>
+      </div>
+
+      <div id="auth-alert" class="alert"></div>
+
+      <form id="register-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="4-30 karakter (huruf/angka/_)" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="nama@email.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Minimal 8 karakter" minlength="8" required>
+        </div>
+        <div class="field">
+          <label for="role">Role Hak Akses</label>
+          <select id="role">
+            <option value="user">User (Hanya Baca / GET)</option>
+            <option value="admin">Admin (Akses Penuh CRUD)</option>
+          </select>
+        </div>
+        <button type="submit" id="btn-auth-submit" class="btn-full">Daftar Sekarang (POST)</button>
+      </form>
+
+      <div class="auth-footer">
+        Sudah punya akun? <a href="login.html">Login di sini</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>
